@@ -1,0 +1,39 @@
+{
+  "bin": {
+    "mcp-ai-stack-pricing": "src/index.js"
+  },
+  "description": "Free, keyless MCP server comparing live LLM API prices (USD per 1M tokens) from OpenRouter and LiteLLM: search, cheapest, compare, details.",
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE",
+    "smithery.yaml",
+    "server.json"
+  ],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "llm",
+    "llm-pricing",
+    "openrouter",
+    "litellm",
+    "ai",
+    "token-pricing",
+    "claude",
+    "cursor",
+    "smithery"
+  ],
+  "license": "MIT",
+  "main": "src/index.js",
+  "name": "mcp-ai-stack-pricing",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test test/unit.test.js test/live.test.js"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}
