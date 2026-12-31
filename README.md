@@ -23,7 +23,16 @@ Example asks: "Cheapest open-weight model with at least 128k context?", "Compare
 
 ## Install
 
-Once published to npm, the one-liner everywhere is `npx -y mcp-ai-stack-pricing`. Until then, point the config at a local checkout: `node /path/to/mcp-ai-stack-pricing/src/index.js`.
+Install from the existing public GitHub repository. The npm package name returned HTTP 404 at review time; do not use `npx` until an actual release is verified. Requires Node 18+ and Git, no npm install or API key.
+
+```bash
+git clone https://github.com/copernicusjones/ai-stack-pricing-mcp.git
+cd ai-stack-pricing-mcp
+node --version
+node --test test/unit.test.js
+```
+
+Use the **absolute path** to the cloned `src/index.js` in the MCP config below (replace `ABSOLUTE_PATH`). This is a local stdio server; start it through your MCP client, then inspect its Tools list.
 
 **Claude Desktop** (`claude_desktop_config.json`):
 
@@ -31,8 +40,8 @@ Once published to npm, the one-liner everywhere is `npx -y mcp-ai-stack-pricing`
 {
   "mcpServers": {
     "ai-stack-pricing": {
-      "command": "npx",
-      "args": ["-y", "mcp-ai-stack-pricing"]
+      "command": "node",
+      "args": ["ABSOLUTE_PATH/ai-stack-pricing-mcp/src/index.js"]
     }
   }
 }
@@ -44,8 +53,8 @@ Once published to npm, the one-liner everywhere is `npx -y mcp-ai-stack-pricing`
 {
   "mcpServers": {
     "ai-stack-pricing": {
-      "command": "npx",
-      "args": ["-y", "mcp-ai-stack-pricing"]
+      "command": "node",
+      "args": ["ABSOLUTE_PATH/ai-stack-pricing-mcp/src/index.js"]
     }
   }
 }
@@ -58,8 +67,8 @@ Once published to npm, the one-liner everywhere is `npx -y mcp-ai-stack-pricing`
   "servers": {
     "ai-stack-pricing": {
       "type": "stdio",
-      "command": "npx",
-      "args": ["-y", "mcp-ai-stack-pricing"]
+      "command": "node",
+      "args": ["ABSOLUTE_PATH/ai-stack-pricing-mcp/src/index.js"]
     }
   }
 }
@@ -67,7 +76,7 @@ Once published to npm, the one-liner everywhere is `npx -y mcp-ai-stack-pricing`
 
 ## Cross-links (pre-wired)
 
-This server is free and needs no key. Two live links ship as defaults, so a plain `npx` install already points at working products:
+This server is free and needs no key. Two live links ship as defaults, so a local install provides the documented links:
 
 - [Open B2B data MCP catalog](https://github.com/copernicusjones/open-b2b-data-mcp) — free, MIT-licensed data servers
 - [Hosted Apify actors](https://apify.com/cherished_denizen) — B2B data extraction you can run on demand
@@ -94,7 +103,7 @@ npm start  # run the MCP server on stdio
 ## Registry submission notes
 
 - **GitHub**: push this folder as its own repo (MIT). Add topics: `mcp`, `mcp-server`, `llm-pricing`, `openrouter`.
-- **npm**: `npm publish` (name is unscoped; check availability first, or publish under a scope and update the snippets + `server.json` identifier).
+- **npm**: not currently verified as published; the GitHub checkout path above is the supported default. Do not switch instructions until a registry release is verified.
 - **Smithery**: `smithery.yaml` is included; connect the GitHub repo at smithery.ai.
 - **mcp.so / Glama**: submit the GitHub repo URL; both index the README and tool list automatically. Glama also runs its own quality checks against the repo.
 - **Official MCP registry**: `server.json` is included. Before submitting, set `name` to your registry namespace (e.g. `io.github.<username>/mcp-ai-stack-pricing`) and publish the npm package first.
